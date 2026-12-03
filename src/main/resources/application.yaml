@@ -29,9 +29,12 @@ spring:
   sql:
     init:
       mode: never
+      # never 말고 alwqys로 설정하면 실행 시 기존 데이터베이스를 전부 지우고 스키마를 실행함
 
 # MyBatis
 mybatis:
   mapper-locations: classpath:mappers/**/*.xml
+  # ** : 경로 전체를 의미 , * : 파일명 상관 없이 xml 파일 전체
+  # 아무리 많이 가도 5번 디렉토리까지의 딥스만 사용을 권장, 너무 깊게 가면 헷갈림
   configuration:
     map-underscore-to-camel-case: true
