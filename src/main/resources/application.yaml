@@ -38,3 +38,11 @@ mybatis:
   # 아무리 많이 가도 5번 디렉토리까지의 딥스만 사용을 권장, 너무 깊게 가면 헷갈림
   configuration:
     map-underscore-to-camel-case: true
+
+# log
+logging:
+  file:
+    name: logs/error.log
+  level:
+    root: info
+    com.meerkatgram.v1: debug
