@@ -21,7 +21,7 @@ public class PostController {
 //    public PostController(PostService postService) {
 //        this.postService = postService;
 //    }
-
+//    @PreAuthorize("isAuthenticated()") // 인증된 사람만 인덱스로 접근할 수 있도록 하는 어노테이션
     @GetMapping()
     public ResponseEntity<GlobalResponseDTO<PostPaginationResponseDTO>> index(
             @Valid PostIndexRequestDTO postIndexRequestDTO
