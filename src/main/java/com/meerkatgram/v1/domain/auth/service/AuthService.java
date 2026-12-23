@@ -40,7 +40,6 @@ public class AuthService {
         // 토큰 생성
         String accessToken = jwtProvider.generateAccessToken(user.getId(), user.getRole());
         String refreshToken = jwtProvider.generateRefreshToken(user.getId(), user.getRole());
-        user.changeRefreshToken(refreshToken);
 
         // 리프레시 토큰 DB에 저장
         userMapper.updateRefreshToken(user.getId(), refreshToken);

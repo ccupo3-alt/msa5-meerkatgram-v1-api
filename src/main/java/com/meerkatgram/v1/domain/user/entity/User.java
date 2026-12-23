@@ -22,8 +22,20 @@ public class User {
     private LocalDateTime updatedAt;
     private LocalDateTime deletedAt;
 
-    // 새로 발급한 리프레시 토큰으로 교체
-    public void changeRefreshToken(String refreshToken) {
-        this.refreshToken = refreshToken;
+    // 신규 회원 생성
+    public static User create(String email, String encodepassword, String nickname, String profile, ProviderPolicy provider, RolePolicy role) {
+        User user = new User();
+        user.email = email;
+        user.password = encodepassword;
+        user.nickname = nickname;
+        user.profile = profile;
+        user.provider = provider;
+        user.role = role;
+        return user;
     }
+
+//    // 새로 발급한 리프레시 토큰으로 교체
+//    public void changeRefreshToken(String refreshToken) {
+//        this.refreshToken = refreshToken;
+//    }
 }
